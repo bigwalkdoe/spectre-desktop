@@ -307,6 +307,12 @@ else
     echo "FAIL  dock fits its contents  (expected minLength=-1 maxLength=-1, got '$MIN'/'$MAX')"
     FAILED=$((FAILED+1))
   fi
+  # On-disk floating must be 1: plasmashell reads plasmashellrc on (re)start,
+  # so a live-floating panel whose on-disk config says floating=0 reverts to
+  # non-floating after the next restart. (The live probe already confirms float=true.)
+  DOCK_FLOAT_ONDISK="$(rc_panel "$DOCK_PID" floating)"
+  [ -n "$DOCK_FLOAT_ONDISK" ] || DOCK_FLOAT_ONDISK="$(rc_default "$DOCK_PID" floating)"
+  CHK "dock on-disk floating = 1" "1" "${DOCK_FLOAT_ONDISK:-}"
   DOCK_FIT_EXPECT="${DOCK_FIT_TO_CONTENT:-true}"
   PROBE_LEN="$(printf '%s\n' "$PROBE" | sed -n 's/^bottom;.*;lenMode=\([^;]*\).*pid='"$DOCK_PID"'$/\1/p' | tail -1)"
   if [ "$DOCK_FIT_EXPECT" = "true" ]; then
