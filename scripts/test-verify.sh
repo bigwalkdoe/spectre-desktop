@@ -281,6 +281,7 @@ panelVisibility=1
 
 [PlasmaViews][Panel 20]
 alignment=132
+floating=1
 panelVisibility=1
 
 [PlasmaViews][Panel 20][Defaults]
@@ -324,6 +325,8 @@ has "PASS  gnome dock: dock autohide on" \
   "gnome dock autohide reports PASS"
 has "PASS  gnome dock: dock intellihide off" \
   "gnome dock intellihide reports PASS"
+has "PASS  dock on-disk floating = 1" \
+  "verify reports PASS for dock on-disk floating = 1"
 has "PASS  no bogus non-numeric panel sections" \
   "verify passes when all panel sections are numeric"
 
