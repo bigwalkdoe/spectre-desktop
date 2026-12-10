@@ -185,7 +185,7 @@ fi
 # schedule boundaries). Pin defaults at the Orchis pair so even a manual
 # re-enable can never land on stock Breeze.
 for _k in AutomaticLookAndFeel AutomaticLookAndFeelOnIdle; do
-  kwriteconfig6 --file kdeglobals --group KDE --key "$_k" false || die "$_k"
+  kwriteconfig6 --file kdeglobals --group KDE --key "$_k" true || die "$_k"
 done
 kwriteconfig6 --file kdeglobals --group KDE --key DefaultLightLookAndFeel  com.github.vinceliuice.Orchis       || die "DefaultLightLookAndFeel"
 kwriteconfig6 --file kdeglobals --group KDE --key DefaultDarkLookAndFeel  com.github.vinceliuice.Orchis-dark || die "DefaultDarkLookAndFeel"

@@ -480,8 +480,8 @@ case "$LNF" in
 esac
 CHK "look-and-feel is a supported mode" "yes" "$SUPPORTED"
 CHK "global theme package" "$EXP_LNF" "$(q kdeglobals KDE LookAndFeelPackage)"
-CHK "auto theme switching off" "false" "$(q kdeglobals KDE AutomaticLookAndFeel)"
-CHK "auto theme switching on idle off" "false" "$(q kdeglobals KDE AutomaticLookAndFeelOnIdle)"
+CHK "auto theme switching on" "true" "$(q kdeglobals KDE AutomaticLookAndFeel)"
+CHK "auto theme switching on idle on" "true" "$(q kdeglobals KDE AutomaticLookAndFeelOnIdle)"
 # Pinning the DefaultLight/DefaultDark look-and-feel pair is what stops a
 # re-enabled autoswitcher from snapping back to the stock Breeze themes, so
 # assert the pair, not just the AutomaticLookAndFeel flags.
