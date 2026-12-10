@@ -82,8 +82,8 @@ case "$_LNF_PKG" in
   *) echo "WARN  LookAndFeelPackage=$_LNF_PKG (expected Orchis pair) — run ./apply.sh --light|--dark" ;;
 esac
 case "$_A1/$_A2" in
-  false/false) ;;
-  *) echo "WARN  autoswitcher keys not disabled (AutomaticLookAndFeel=$_A1 AutomaticLookAndFeelOnIdle=$_A2)" ;;
+  true/true) ;;
+  *) echo "WARN  autoswitcher keys not enabled (AutomaticLookAndFeel=$_A1 AutomaticLookAndFeelOnIdle=$_A2)" ;;
 esac
 
 echo "=== done ==="
