@@ -41,7 +41,7 @@ A selection of captured states from `screenshots/` (see [`screenshots/README.md`
 
 ## What spectre-desktop is
 
-**spectre-desktop** standardizes a dual-desktop Fedora workstation — GNOME (default session) plus KDE Plasma 6 — into a single, consistent, macOS-inspired environment. GNOME is the standardized default; Plasma remains fully available and untouched. GNOME is managed by `manage-gnome.sh`; Plasma is configured through the apply/quick-update flows and component managers, with KDE-only autostart entries and services scoped out of GNOME sessions.
+**spectre-desktop** standardizes a dual-desktop Fedora workstation, GNOME (default session) plus KDE Plasma 6, into a single, consistent, macOS-inspired environment. GNOME is the standardized default; Plasma remains fully available and untouched. GNOME is managed by `manage-gnome.sh`; Plasma is configured through the apply/quick-update flows and component managers, with KDE-only autostart entries and services scoped out of GNOME sessions.
 
 The project is built around a simple contract:
 - **Native:** use official KDE/Plasma tools and scripting where possible
@@ -84,9 +84,9 @@ cd spectre-desktop
 ```
 
 Helpful first-run tools:
-- `./welcome.sh` — guided tour / onboarding
-- `./doctor.sh` — diagnose missing dependencies and common issues
-- `./system-check.sh` — run combined checks (doctor + preflight + verify)
+- `./welcome.sh`, guided tour / onboarding
+- `./doctor.sh`, diagnose missing dependencies and common issues
+- `./system-check.sh`, run combined checks (doctor + preflight + verify)
 
 ## Usage
 
@@ -151,7 +151,7 @@ Most components can be managed independently via `scripts/manage-*.sh`:
 | `scripts/manage-icons.sh` | Icon theme |
 | `scripts/manage-cursor.sh` | Cursor theme and size (writes `cursorTheme`/`cursorSize` to `kcminputrc` `[Mouse]` for KDE; `bibata` sets `Bibata-Modern-Ice`) |
 | `scripts/manage-gtk.sh` | GTK 3/4 theme integration |
-| `scripts/manage-gnome.sh` | GNOME baseline (`status`/`apply`/`check`): gsettings theme/fonts/cursor, curated extension set, Plasma-only autostart scoping, Flatpak theme+cursor sharing, wallpaper, security hardening (screen lock incl. idle activation + delay, remote desktop off, privacy, session idle timeout, user switching off, notifications off on lock screen), login screen hardening (user list hidden, legal notice banner), privacy & administration (full name hidden, removable storage read-only, user administration disabled, logout enabled, printing/password-show disabled), multimonitor workspace behavior (mutter workspaces-only-on-primary=true for stability, dash-to-dock hover autohide + multi-monitor), frosted rounded top bar via Blur My Shell panel (`override-background=true`, `corner-radius=9999` — the theme's rounded pill was being overridden by Blur's square-corner default). **Screen lock (Super+L) requires GDM as the display manager** — SDDM does not provide `org.gnome.DisplayManager`, so `gnome-shell`'s `ScreenShield` is never created and `loginctl lock-session` has no handler. Switch with `systemctl disable sddm && systemctl enable gdm` then reboot. |
+| `scripts/manage-gnome.sh` | GNOME baseline (`status`/`apply`/`check`): gsettings theme/fonts/cursor, curated extension set, Plasma-only autostart scoping, Flatpak theme+cursor sharing, wallpaper, security hardening (screen lock incl. idle activation + delay, remote desktop off, privacy, session idle timeout, user switching off, notifications off on lock screen), login screen hardening (user list hidden, legal notice banner), privacy & administration (full name hidden, removable storage read-only, user administration disabled, logout enabled, printing/password-show disabled), multimonitor workspace behavior (mutter workspaces-only-on-primary=true for stability, dash-to-dock hover autohide + multi-monitor), frosted rounded top bar via Blur My Shell panel (`override-background=true`, `corner-radius=9999`, the theme's rounded pill was being overridden by Blur's square-corner default). **Screen lock (Super+L) requires GDM as the display manager**, SDDM does not provide `org.gnome.DisplayManager`, so `gnome-shell`'s `ScreenShield` is never created and `loginctl lock-session` has no handler. Switch with `systemctl disable sddm && systemctl enable gdm` then reboot. |
 | `scripts/manage-nautilus.sh` | Nautilus file manager settings (`status`/`apply`/`check`): hidden files, thumbnails, location entry, sort order, tree view; warns and skips if the schema is unavailable |
 | `scripts/manage-gnome-terminal.sh` | GNOME Terminal default-profile settings (`status`/`apply`/`check`): font, colors, scrollback, tab bar, cursor, bell; warns and skips if no profile exists |
 | `scripts/manage-gnome-text-editor.sh` | GNOME Text Editor settings (`status`/`apply`/`check`): font, line numbers, wrap, theme, tab width, indent style |
@@ -205,10 +205,10 @@ When running on a live Plasma session, some changes require `plasmashell` restar
 
 `scripts/lib/plasma.sh` provides common utilities for Plasma 6 interaction:
 
-- **Panel detection** — dock panel via `icontasks`, panel IDs from layout output
-- **Config helpers** — safe `kwriteconfig6`/`kreadconfig6` wrappers, PlasmaViews panel/group operations
-- **Plasmashell management** — restart, session detection
-- **Logging** — colorized helpers (`log_ok`, `log_warn`, `log_err`, `log_info`)
+- **Panel detection**, dock panel via `icontasks`, panel IDs from layout output
+- **Config helpers**, safe `kwriteconfig6`/`kreadconfig6` wrappers, PlasmaViews panel/group operations
+- **Plasmashell management**, restart, session detection
+- **Logging**, colorized helpers (`log_ok`, `log_warn`, `log_err`, `log_info`)
 
 Scripts using the library: `apply.sh`, `quick-update.sh`, `scripts/enforce-dock-view-settings.sh`, `scripts/set-dock-view-settings.sh`.
 
@@ -248,7 +248,7 @@ The test runner (`scripts/run-tests.sh`) auto-discovers all `test-*.sh` files.
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT, see [`LICENSE`](LICENSE).
 
 Scripts, documentation, and vendored wallpaper assets in this repository are covered by the project license. Upstream themes/assets (e.g. Orchis, FairyWren, Bibata, SDDM theme components) remain subject to their respective upstream licenses.
 
