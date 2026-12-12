@@ -17,9 +17,23 @@ YELLOW='\033[1;33m'
 NC='\033[0m'
 
 get_current() {
-    if [ -f "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc" ]; then
-        grep -A 5 'Image=' "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc" 2>/dev/null | head -2
-    fi
+    local desktop="${XDG_CURRENT_DESKTOP:-}"
+    case "$desktop" in
+        *GNOME*)
+            gsettings get org.gnome.desktop.background picture-uri 2>/dev/null
+            ;;
+        *KDE*|*plasma*|*Plasma*)
+            if [ -f "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc" ]; then
+                grep -A 5 'Image=' "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc" 2>/dev/null | head -2
+            fi
+            ;;
+        *)
+            # Try both
+            gsettings get org.gnome.desktop.background picture-uri 2>/dev/null || \
+            ( [ -f "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc" ] && \
+              grep -A 5 'Image=' "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc" 2>/dev/null | head -2 )
+            ;;
+    esac
 }
 
 list_wallpapers() {
@@ -62,27 +76,60 @@ set_wallpaper() {
     
     echo -e "${BLUE}Setting wallpaper to:${NC} $full_path"
     
-    # Use plasma-apply-wallpaperimage if available, otherwise use qdbus
-    if command -v plasma-apply-wallpaperimage &> /dev/null; then
-        if plasma-apply-wallpaperimage "$full_path"; then
-            echo -e "${GREEN}Wallpaper updated${NC}"
-        else
-            echo -e "${YELLOW}Warning:${NC} Could not update wallpaper automatically"
-            echo "Please set it manually in System Settings > Appearance > Wallpaper"
-        fi
-    elif command -v qdbus6 &> /dev/null; then
-        # Try to set via DBus
-        if qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
-            "var allDesktops = desktops(); for (i=0; i<allDesktops.length; i++) { d = allDesktops[i]; d.wallpaperPlugin = 'org.kde.image'; d.currentConfigGroup = Array('Wallpaper', 'org.kde.image', 'General'); d.writeConfig('Image', 'file://$full_path') }"; then
-            echo -e "${GREEN}Wallpaper updated${NC}"
-        else
-            echo -e "${YELLOW}Warning:${NC} Could not update wallpaper automatically"
-            echo "Please set it manually in System Settings > Appearance > Wallpaper"
-        fi
-    else
-        echo -e "${YELLOW}Warning:${NC} Could not update wallpaper automatically"
-        echo "Please set it manually in System Settings > Appearance > Wallpaper"
-    fi
+    # Detect desktop environment and use appropriate method
+    local desktop="${XDG_CURRENT_DESKTOP:-}"
+    case "$desktop" in
+        *GNOME*)
+            # GNOME / Mutter
+            if command -v gsettings &> /dev/null; then
+                if gsettings set org.gnome.desktop.background picture-uri "file://$full_path" 2>/dev/null && \
+                   gsettings set org.gnome.desktop.background picture-options 'zoom' 2>/dev/null; then
+                    echo -e "${GREEN}Wallpaper updated${NC}"
+                else
+                    echo -e "${YELLOW}Warning:${NC} Could not update wallpaper automatically"
+                    echo "Please set it manually in Settings > Appearance > Background"
+                fi
+            else
+                echo -e "${YELLOW}Warning:${NC} gsettings not found"
+                echo "Please set it manually in Settings > Appearance > Background"
+            fi
+            ;;
+        *KDE*|*plasma*|*Plasma*)
+            # KDE Plasma
+            if command -v plasma-apply-wallpaperimage &> /dev/null; then
+                if plasma-apply-wallpaperimage "$full_path"; then
+                    echo -e "${GREEN}Wallpaper updated${NC}"
+                else
+                    echo -e "${YELLOW}Warning:${NC} Could not update wallpaper automatically"
+                    echo "Please set it manually in System Settings > Appearance > Wallpaper"
+                fi
+            elif command -v qdbus6 &> /dev/null; then
+                # Try to set via DBus
+                if qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
+                    "var allDesktops = desktops(); for (i=0; i<allDesktops.length; i++) { d = allDesktops[i]; d.wallpaperPlugin = 'org.kde.image'; d.currentConfigGroup = Array('Wallpaper', 'org.kde.image', 'General'); d.writeConfig('Image', 'file://$full_path') }"; then
+                    echo -e "${GREEN}Wallpaper updated${NC}"
+                else
+                    echo -e "${YELLOW}Warning:${NC} Could not update wallpaper automatically"
+                    echo "Please set it manually in System Settings > Appearance > Wallpaper"
+                fi
+            else
+                echo -e "${YELLOW}Warning:${NC} Could not update wallpaper automatically"
+                echo "Please set it manually in System Settings > Appearance > Wallpaper"
+            fi
+            ;;
+        *)
+            # Fallback: try both GNOME and KDE methods
+            if command -v gsettings &> /dev/null && gsettings set org.gnome.desktop.background picture-uri "file://$full_path" 2>/dev/null; then
+                gsettings set org.gnome.desktop.background picture-options 'zoom' 2>/dev/null || true
+                echo -e "${GREEN}Wallpaper updated (GNOME)${NC}"
+            elif command -v plasma-apply-wallpaperimage &> /dev/null && plasma-apply-wallpaperimage "$full_path"; then
+                echo -e "${GREEN}Wallpaper updated (KDE)${NC}"
+            else
+                echo -e "${YELLOW}Warning:${NC} Could not update wallpaper automatically"
+                echo "Please set it manually in your desktop settings"
+            fi
+            ;;
+    esac
 }
 
 case "${1:-list}" in
