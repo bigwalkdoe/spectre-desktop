@@ -242,7 +242,6 @@ The test runner (`scripts/run-tests.sh`) auto-discovers all `test-*.sh` files.
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Development workflow and contribution guidelines |
 | [`SECURITY.md`](SECURITY.md) | Security policy and reporting guidance |
 | [`screenshots/README.md`](screenshots/README.md) | Screenshot catalog and context |
-| [`AGENTS.md`](AGENTS.md) | Repository guidance for AI/code agents |
 | [`scripts/lib/README.md`](scripts/lib/README.md) | Shared Plasma utilities library API |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history and release notes |
 
