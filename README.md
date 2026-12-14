@@ -37,6 +37,7 @@ A selection of captured states from `screenshots/` (see [`screenshots/README.md`
 - [Configuration & profiles](#configuration--profiles)
 - [Testing](#testing)
 - [Documentation](#documentation)
+- [Contributing](#contributing)
 - [License](#license)
 
 ## What spectre-desktop is
@@ -244,6 +245,10 @@ The test runner (`scripts/run-tests.sh`) auto-discovers all `test-*.sh` files.
 | [`screenshots/README.md`](screenshots/README.md) | Screenshot catalog and context |
 | [`scripts/lib/README.md`](scripts/lib/README.md) | Shared Plasma utilities library API |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history and release notes |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development workflow and contribution guidelines.
 
 ## License
 
