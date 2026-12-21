@@ -2,6 +2,12 @@
 # Unattended bootstrap: deps -> apply -> verify, with dry-run and resume.
 set -u
 ROOT="$(cd "$(dirname "$0")" && pwd)" && cd "$ROOT" || exit 1
+
+# --- License (opt-in) ---
+# shellcheck source=scripts/lib/license.sh
+if [ -f "$ROOT/scripts/lib/license.sh" ]; then . "$ROOT/scripts/lib/license.sh"; fi
+if type spectre_require_license >/dev/null 2>&1; then spectre_require_license "spectre-desktop" || exit 1; fi
+
 DRYRUN=0; RESUME=0; MODE="--dark"
 for arg in "$@"; do
   case "$arg" in

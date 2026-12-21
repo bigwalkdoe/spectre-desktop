@@ -14,6 +14,12 @@ ROOT="$(cd "$(dirname "$0")" && pwd)" && cd "$ROOT" || exit 1
 # shellcheck source=scripts/lib/plasma.sh
 source "$ROOT/scripts/lib/plasma.sh"
 
+# --- License (opt-in) ---
+# shellcheck source=scripts/lib/license.sh
+if [ -f "$ROOT/scripts/lib/license.sh" ]; then . "$ROOT/scripts/lib/license.sh"; fi
+if type spectre_require_license >/dev/null 2>&1; then spectre_require_license "spectre-desktop" || exit 1; fi
+
+
 QUICK=0
 DRYRUN=0
 VALIDATE=0
