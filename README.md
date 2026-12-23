@@ -27,28 +27,28 @@ A selection of captured states from `screenshots/` (see [`screenshots/README.md`
 
 ## Contents
 
-- [What spectre-desktop is](#what-spectre-desktop-is)
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Quick start](#quick-start)
-- [Usage](#usage)
-- [Component managers](#component-managers)
-- [Safety & reversibility](#safety--reversibility)
-- [Configuration & profiles](#configuration--profiles)
-- [Testing](#testing)
-- [Documentation](#documentation)
-- [Contributing](#contributing)
-- [License](#license)
+• [What spectre-desktop is](#what-spectre-desktop-is)
+• [Features](#features)
+• [Screenshots](#screenshots)
+• [Quick start](#quick-start)
+• [Usage](#usage)
+• [Component managers](#component-managers)
+• [Safety & reversibility](#safety--reversibility)
+• [Configuration & profiles](#configuration--profiles)
+• [Testing](#testing)
+• [Documentation](#documentation)
+• [Contributing](#contributing)
+• [License](#license)
 
 ## What spectre-desktop is
 
 **spectre-desktop** standardizes a dual-desktop Fedora workstation, GNOME (default session) plus KDE Plasma 6, into a single, consistent, macOS-inspired environment. GNOME is the standardized default; Plasma remains fully available and untouched. GNOME is managed by `manage-gnome.sh`; Plasma is configured through the apply/quick-update flows and component managers, with KDE-only autostart entries and services scoped out of GNOME sessions.
 
 The project is built around a simple contract:
-- **Native:** use official KDE/Plasma tools and scripting where possible
-- **Reversible:** take timestamped backups and support rollback/reset workflows
-- **Reproducible:** declarative-ish configs, profiles, and idempotent apply steps
-- **Safe by default:** preflight/doctor checks, guarded operations, and testable scripts
+• **Native:** use official KDE/Plasma tools and scripting where possible
+• **Reversible:** take timestamped backups and support rollback/reset workflows
+• **Reproducible:** declarative-ish configs, profiles, and idempotent apply steps
+• **Safe by default:** preflight/doctor checks, guarded operations, and testable scripts
 
 > [!NOTE]
 > Target environment is **KDE Plasma 6.x** on Linux. Scripts are designed to be run from a user session with access to the appropriate KDE tooling.
@@ -85,9 +85,9 @@ cd spectre-desktop
 ```
 
 Helpful first-run tools:
-- `./welcome.sh`, guided tour / onboarding
-- `./doctor.sh`, diagnose missing dependencies and common issues
-- `./system-check.sh`, run combined checks (doctor + preflight + verify)
+• `./welcome.sh`, guided tour / onboarding
+• `./doctor.sh`, diagnose missing dependencies and common issues
+• `./system-check.sh`, run combined checks (doctor + preflight + verify)
 
 ## Usage
 
@@ -173,21 +173,21 @@ Most components can be managed independently via `scripts/manage-*.sh`:
 
 ## Safety & reversibility
 
-- **Timestamped backups:** apply/update flows create backups so changes can be rolled back
-- **Rollback/reset tooling:** `./rollback.sh`, `./reset.sh`, and backup cleanup utilities are included
-- **Preflight/verification:** scripts and checks help catch missing dependencies or inconsistent state
-- **Native mechanisms:** prefers Plasma scripting and KDE config tools over destructive or opaque hacks
+• **Timestamped backups:** apply/update flows create backups so changes can be rolled back
+• **Rollback/reset tooling:** `./rollback.sh`, `./reset.sh`, and backup cleanup utilities are included
+• **Preflight/verification:** scripts and checks help catch missing dependencies or inconsistent state
+• **Native mechanisms:** prefers Plasma scripting and KDE config tools over destructive or opaque hacks
 
 When running on a live Plasma session, some changes require `plasmashell` restarts/reloads or layout reapplication; `apply.sh` / `quick-update.sh` handle the expected flows for this project.
 
 ## Configuration & profiles
 
-- **Configs:** `config/applied-*.conf` snapshots capture applied state for KDE/GTK/fonts/power/notifications and related components
-- **Top bar config:** `scripts/topbar-config` controls visibility and netspeed behavior (`TOPBAR_SHOW_*`, `TOPBAR_NETSPEED_MODE=dual|download|upload`, `TOPBAR_NETSPEED_LABELS=true|false`, `TOPBAR_HEIGHT_MULTIPLIER`)
-- **Dock config:** `scripts/dock-config` stores dock behavior (position, floating/centered/fit-to-content, icon/label preferences); manage via `scripts/manage-dock.sh config|set` and persist/normalize view settings with `scripts/set-dock-view-settings.sh` / `scripts/enforce-dock-view-settings.sh`
-- **Profiles:** `profiles/` contains reusable presets (e.g. `profiles/dev/`) for dock/top bar/tray/autostart and related settings
-- **Profile tools:** `scripts/manage-profile.sh` (`list`, `show/info`, `import`, `export`, `apply`) plus `scripts/export-profile.sh` / `scripts/import-profile.sh` support profile workflows; profile names are validated (letters, digits, dot, underscore, hyphen)
-- **Assets:** wallpapers, SDDM theme assets, and desktop entries live under `assets/`
+• **Configs:** `config/applied-*.conf` snapshots capture applied state for KDE/GTK/fonts/power/notifications and related components
+• **Top bar config:** `scripts/topbar-config` controls visibility and netspeed behavior (`TOPBAR_SHOW_*`, `TOPBAR_NETSPEED_MODE=dual|download|upload`, `TOPBAR_NETSPEED_LABELS=true|false`, `TOPBAR_HEIGHT_MULTIPLIER`)
+• **Dock config:** `scripts/dock-config` stores dock behavior (position, floating/centered/fit-to-content, icon/label preferences); manage via `scripts/manage-dock.sh config|set` and persist/normalize view settings with `scripts/set-dock-view-settings.sh` / `scripts/enforce-dock-view-settings.sh`
+• **Profiles:** `profiles/` contains reusable presets (e.g. `profiles/dev/`) for dock/top bar/tray/autostart and related settings
+• **Profile tools:** `scripts/manage-profile.sh` (`list`, `show/info`, `import`, `export`, `apply`) plus `scripts/export-profile.sh` / `scripts/import-profile.sh` support profile workflows; profile names are validated (letters, digits, dot, underscore, hyphen)
+• **Assets:** wallpapers, SDDM theme assets, and desktop entries live under `assets/`
 
 ## Testing
 
@@ -195,10 +195,10 @@ When running on a live Plasma session, some changes require `plasmashell` restar
 ./scripts/run-tests.sh
 ```
 
-- Runs every `scripts/test-*.sh` suite and prints a summary
-- Test suites stub external KDE tools they need and use temporary directories
-- No live Plasma session is required
-- CI runs the same entry point, so newly added `test-*.sh` files are picked up automatically
+• Runs every `scripts/test-*.sh` suite and prints a summary
+• Test suites stub external KDE tools they need and use temporary directories
+• No live Plasma session is required
+• CI runs the same entry point, so newly added `test-*.sh` files are picked up automatically
 
 ## Development Architecture
 
@@ -206,10 +206,10 @@ When running on a live Plasma session, some changes require `plasmashell` restar
 
 `scripts/lib/plasma.sh` provides common utilities for Plasma 6 interaction:
 
-- **Panel detection**, dock panel via `icontasks`, panel IDs from layout output
-- **Config helpers**, safe `kwriteconfig6`/`kreadconfig6` wrappers, PlasmaViews panel/group operations
-- **Plasmashell management**, restart, session detection
-- **Logging**, colorized helpers (`log_ok`, `log_warn`, `log_err`, `log_info`)
+• **Panel detection**, dock panel via `icontasks`, panel IDs from layout output
+• **Config helpers**, safe `kwriteconfig6`/`kreadconfig6` wrappers, PlasmaViews panel/group operations
+• **Plasmashell management**, restart, session detection
+• **Logging**, colorized helpers (`log_ok`, `log_warn`, `log_err`, `log_info`)
 
 Scripts using the library: `apply.sh`, `quick-update.sh`, `scripts/enforce-dock-view-settings.sh`, `scripts/set-dock-view-settings.sh`.
 
@@ -228,10 +228,10 @@ See [`scripts/lib/README.md`](scripts/lib/README.md) for full API documentation.
 ### Adding New Tests
 
 Create `scripts/test-<name>.sh` following existing patterns:
-- Use `set -u`, temp dirs (`mktemp -d`), and `trap` cleanup
-- Stub external KDE tools (`kreadconfig6`, `kwriteconfig6`, `qdbus6`, etc.) in `WORK/bin/`
-- Source the library with `PATH="$WORK/bin:$PATH" source "$ROOT/scripts/lib/plasma.sh"`
-- Print `ok`/`FAIL` lines; exit 0 on all pass, 1 on any failure
+• Use `set -u`, temp dirs (`mktemp -d`), and `trap` cleanup
+• Stub external KDE tools (`kreadconfig6`, `kwriteconfig6`, `qdbus6`, etc.) in `WORK/bin/`
+• Source the library with `PATH="$WORK/bin:$PATH" source "$ROOT/scripts/lib/plasma.sh"`
+• Print `ok`/`FAIL` lines; exit 0 on all pass, 1 on any failure
 
 The test runner (`scripts/run-tests.sh`) auto-discovers all `test-*.sh` files.
 
